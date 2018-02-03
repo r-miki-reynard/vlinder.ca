@@ -1,5 +1,31 @@
 --- 
 --- 
 
-@import "{{ site.theme }}"
+@import "{{ site.theme }}";
 
+.site-logo {
+	float: left;
+	vertical-align: top;
+	max-width: 100px;
+}
+
+.site-title {
+	margin-left: 5px;
+	float: left;
+	clear: left;
+}
+
+a:hover.site-title {
+	text-decoration: none;
+}
+
+.site-tagline {
+	font-style: italic;
+	color: #888;
+	clear: left;
+	float: left;
+}
+
+.site-title-wrapper {
+	float: left;
+}
