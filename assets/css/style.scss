@@ -9,19 +9,21 @@
 	max-width: 100px;
 }
 
-.site-title {
+.site-title, .site-title:visited {
 	margin-left: 5px;
 	float: left;
 	clear: left;
+	color: #0505ef;
 }
 
 a:hover.site-title {
 	text-decoration: none;
+	color: #0505ef;
 }
 
 .site-tagline {
 	font-style: italic;
-	color: #888;
+	color: #8080ef;
 	clear: left;
 	float: left;
 }
@@ -45,10 +47,14 @@ a:hover.site-title {
 	right: 30px;
 }}
 
-strong, h1, em {
+strong, h1, h2, em {
 	color: #0505ef;
 }
 
 .post-title {
 	font-size: 30px;
+}
+
+.post-content h2 {
+	font-size: 24px;
 }
