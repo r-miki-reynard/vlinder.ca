@@ -40,5 +40,4 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
-  - about.md
   - software.md

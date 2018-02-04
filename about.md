@@ -4,7 +4,7 @@ title: About
 permalink: /about/
 ---
 
-Vlinder Software is all about <strong><em>Making Life Easier</em></strong>. It's about <strong>creating high-quality software and rendering high-quality services</strong> for your business.
+Vlinder Software is all about ***Making Life Easier***. It's about <strong>creating high-quality software and rendering high-quality services</strong> for your business.
 
 We specialize in <strong>embedded software for an industrial environment</strong>: reliable software with a small footprint.
 
