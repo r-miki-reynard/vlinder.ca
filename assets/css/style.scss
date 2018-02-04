@@ -29,3 +29,18 @@ a:hover.site-title {
 .site-title-wrapper {
 	float: left;
 }
+
+//$wide: unquote("only screen and (min-width: 600px)");
+
+
+//@media #{$wide}  {
+
+.wrapper {
+	position: relative;
+}
+@media (min-width: 600px)  {
+	.site-nav {
+	position: absolute;
+	bottom: 0;
+	right: 30px;
+}}
