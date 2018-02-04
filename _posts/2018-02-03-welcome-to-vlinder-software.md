@@ -6,8 +6,6 @@ categories: news
 author: rlc
 --- 
 
-# Welcome to the new Vlinder Software website
-
 We are still working on designing the new website, but you're getting a first look at what it will be like.
 
 Designing and developing the website kinda tends to distract from our more important work of designing high-quality software and consulting on difficult problems, so it's taken a while for the site to get this far and it may take a while still to get any further.
