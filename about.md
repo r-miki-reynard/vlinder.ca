@@ -1,4 +1,8 @@
-Ronald Landheer-Cieslak started Vlinder Software as a DBA in 2004, shortly after arriving in Canada from France. Vlinder Software, or Logiciels Vlinder, is now registered in Quebec's business registry with number ___.
+--- 
+title: About
+layout: page
+--- 
+![Ronald]({{ "/assets/img/ronald.png" | absolute_url }}){: .img-align-right}Ronald Landheer-Cieslak started Vlinder Software as a DBA in 2004, shortly after arriving in Canada from France. Vlinder Software, or Logiciels Vlinder, is now registered in Quebec's business registry with number 2268177054.
 
 Ronald is a scientist by training and an engineer at heart, if not by title. He has built a career designing and developing software for servers and embedded devices alike, focusing on the "always-on" type of applications. He has worked in interactive television, the financial industry, the pharmaceutical industry, and power systems.
 
