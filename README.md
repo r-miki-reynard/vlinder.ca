@@ -34,6 +34,7 @@ export AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 Once that's done, you can do
 ```
+bundle exec jekyll build
 serverless deploy -v
 ```
 to deploy the website.
