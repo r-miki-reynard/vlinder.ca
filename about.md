@@ -10,6 +10,6 @@ Ronald takes a requirements-driven approach to software engineering, going by th
 
 1. "The definition of quality is the measure by which a solution meets its requirements",
 2. "If you cannot describe what you're doing as a process, you don't know what you're doing", and
-3. "If you don't know the technology to some a problem, learn it."
+3. "If you don't know the technology to solve a problem, learn it."
 
 Ronald is known for his technical know-how and leadership. He is a member of the IEEE and actively participates in standards development, focusing particularly on communications and security. He leads the DNP3 Secure Authentication Task Force which is currently working on DNP3 SAv6 and is involved in security-related research projects.
