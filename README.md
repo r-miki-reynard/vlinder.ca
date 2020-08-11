@@ -21,7 +21,7 @@ Before you can use this, the domain name needs to be registered with Route53 as 
 To set up once you've cloned:
 1. install nvm
 ```
-nvm install 10
+nvm install 12
 npm install -g serverless
 serverless plugin install -n serverless-s3-sync
 ```
