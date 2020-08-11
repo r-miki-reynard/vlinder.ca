@@ -3,12 +3,15 @@ service: vlinder-ca
 plugins:
   - serverless-s3-sync
 custom: 
-  siteName: vlinder.ca
+  siteName: ${self:custom.zoneName.${opt:stage, 'dev'}, "${self:custom.zoneName.default}"}
+  zoneName:
+    prod: vlinder.ca
+    default: ${opt:stage, 'dev'}.vlinder.ca
   hostedZoneName: vlinder.ca
   aliasHostedZoneId: Z3AQBSTGFYJSTF    # us-east-1
   aliasDNSName: s3-website-us-east-1.amazonaws.com
   s3Sync:
-    - bucketName: ${self:custom.hostedZoneName}
+    - bucketName: ${self:custom.siteName}
       localDir: _site
 
 # No need to edit below here
@@ -55,7 +58,7 @@ resources:
         AliasTarget:
           DNSName: ${self:custom.aliasDNSName}
           HostedZoneId: ${self:custom.aliasHostedZoneId}
-        HostedZoneName: ${self:custom.siteName}.
+        HostedZoneName: ${self:custom.hostedZoneName}.
         Name:
           Ref: StaticSite
         Type: 'A'
