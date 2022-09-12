@@ -41,3 +41,8 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   - assets/img/src/
+  - serverless.yml
+  - README.md
+  - package.json
+  - package-lock.json
+
