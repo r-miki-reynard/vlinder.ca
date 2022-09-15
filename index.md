@@ -26,4 +26,5 @@ We measure software quality as follows:
 </ul>
 <em><strong>High-quality software is software you can trust.</strong></em>
 Some of our software is running in production facilities around the world, taking decisions that affect you. 
+
 <em>If you've been to the dentist recently, you already trust our software</em>.
