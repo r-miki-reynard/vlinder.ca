@@ -1,39 +1,46 @@
 ## Current state
-- vlinder.ca is a static Jekyll site hosted via GitHub Pages (inferred from Jekyll generator in feeds)
-- Homepage contains generic service descriptions for Vlinder Software consultancy
-- No clear representation of Ronald Landheer-Cieslak's expertise, publications, standards body work, or patents
-- Two active blogs are separate Jekyll sites:
-  - Making Life Easier (software engineering): https://rlc.vlinder.ca
-  - Applied Paranoia (cybersecurity): https://applied-paranoia.com
-- Blogs show recent activity (posts through June 2026)
-- Current site lacks integration with blogs, CV/resume content, and professional credentials
-- Technology stack appears to be Ruby/Jekyll based on Gemfile presence
+The current vlinder.ca site is a static Jekyll site hosted via GitHub Pages (inferred from the presence of _config.yml, Gemfile, and the repository structure). The site consists of:
+- A homepage (index.md) describing Vlinder Software's services and tagline "Making Life Easier".
+- An about.md page.
+- Assets directory containing PDFs (invoices, quotes).
+- A blog subdomain at https://rlc.vlinder.ca (software engineering blog) and another at https://applied-paranoia.com (cybersecurity blog), both also Jekyll-based.
+- The site does not reflect the founder's depth of expertise, standing in international standards bodies, publication record, or active blog presence.
+- The site reads as a placeholder and lacks integration of the two active blogs.
 
 ## Proposed changes
-1. Replace static Jekyll site with React TypeScript SPA
-   - Rationale: Modernize technology stack to match DoXchange patterns, enable richer interactivity and easier maintenance
-   - Success criterion: Lighthouse performance score >90, Core Web Vitals pass, zero TypeScript errors in build
+1. **Redesign as a React TypeScript SPA**
+   - Description: Replace the static Jekyll site with a single-page application built with React 18+ and TypeScript.
+   - Rationale: The spec requires a React TypeScript SPA to accurately represent the firm and person, integrate blogs, and follow frontend conventions from the DoXchange repository.
+   - Measurable success criterion: The site builds and runs as a SPA using React 18+, TypeScript strict mode, and routing via React Router v6. The bundle size is reasonable (<2MB gzipped) and Lighthouse performance score >90.
 
-2. Implement comprehensive "About" section showcasing Ronald's expertise
-   - Rationale: Transform site from generic consultancy placeholder to authoritative expert profile
-   - Success criterion: All CV/resume content (bio, standards roles, publications, presentations, patents) displayed and verifiable
+2. **Match DoXchange frontend conventions**
+   - Description: Adopt the same build tool (Vite), styling system (CSS modules, Tailwind, or styled-components as used in DoXchange), and testing setup (Vitest + React Testing Library for components, Playwright or Cucumber.js for BDD).
+   - Rationale: The spec explicitly states to match DoXchange exactly for tech stack, styling, testing, linting, and routing.
+   - Measurable success criterion: The package.json mirrors DoXchange's dependencies and scripts. The src/ structure follows DoXchange conventions. Tests pass with Vitest and React Testing Library. Linting passes with the same rules as the guidance repo.
 
-3. Integrate both blogs into SPA with unified navigation
-   - Rationale: Provide seamless access to Ronald's thought leadership from main site
-   - Success criterion: Blog posts accessible via client-side routing, latest 5 posts shown on homepage, full-text search functional
+3. **Integrate both active blogs**
+   - Description: Fetch and display the five most recent posts from each blog (https://rlc.vlinder.ca/feed.xml and https://applied-paranoia.com/feed.xml) on the homepage or a dedicated blog section.
+   - Rationale: The spec requires integrating the two active blogs to showcase the founder's thought leadership.
+   - Measurable success criterion: The SPA displays at least five recent blog posts from each source with title, date, and summary. Clicking a post navigates to the original blog URL.
 
-4. Implement responsive design with accessibility compliance
-   - Rationale: Ensure site works across devices and meets WCAG 2.1 AA standards
-   - Success criterion: Lighthouse accessibility score >90, manual testing confirms keyboard navigation and screen reader compatibility
+4. **Showcase founder expertise**
+   - Description: Include sections for the founder's bio, standards body roles (DNP TC, DNP CSTF, IEC TC57, IEEE), publications, presentations, patents (all six), and technology expertise, sourced from the provided CV (resume.pdf).
+   - Rationale: The current site does not reflect the founder's depth of expertise; the spec requires using the CV as the canonical source.
+   - Measurable success criterion: The SPA contains a dedicated "About" or "Expertise" page that lists all standards roles, publications, presentations, and patents with descriptions.
 
-5. Set up automated testing and CI/CD matching DoXchange and vln-devsecops standards
-   - Rationale: Ensure code quality, test coverage, and deployments follow organizational best practices
-   - Success criterion: Vitest/RTL unit tests pass, E2E tests with Playwright/Cucumber.js pass, linting rules from guidance repo satisfied
+5. **Follow guidance repo prescriptions**
+   - Description: Adhere to linting rules, commit message conventions, branch strategy, PR conventions, test coverage requirements, and any BDD tooling specified in the vln-devsecops/guidance repository.
+   - Rationale: The spec requires following everything the guidance repo prescribes.
+   - Measurable success criterion: CI/CD pipeline (if any) enforces the guidance repo's linting and test coverage. Commit messages follow the conventional format. Branch strategy matches (e.g., main, feature/*). PR templates are used.
+
+6. **SPA hosting module proposal**
+   - Description: If the vln-devsecops/terraform-modules repository contains an SPA/static site hosting module (S3 + CloudFront pattern), use it; otherwise, propose a minimal module that follows the style of existing modules.
+   - Rationale: The spec requires identifying and using an existing hosting module or proposing a minimal one.
+   - Measurable success criterion: The terraform module (if created) follows the style of existing modules in the repository and can deploy the SPA to a static site host (e.g., S3 + CloudFront).
 
 ## Out of scope
-- E-commerce functionality or payment processing
-- User authentication systems (site remains public informational)
-- Custom backend API development (content sourced from existing blogs via RSS/XML or build-time generation)
-- Multi-language translation beyond English
-- Integration with external systems beyond the two specified blogs
-- Logo or visual brand redesign (will use existing Vlinder Software branding)
+- E-commerce functionality or user authentication (the site is informational only).
+- Backend development beyond static hosting (no server-side logic or database).
+- Multi-language support (the site will be in English only).
+- Integration with external systems beyond fetching and displaying blog RSS feeds.
+- Design of a logo or brand identity beyond what exists in the current assets.
