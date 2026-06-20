@@ -48,3 +48,17 @@ The current vlinder.ca site is a static Jekyll site hosted via GitHub Pages (inf
 - **Complex animations or game-like interactions**: The focus is on clear, professional presentation of information.
 - **Integration with internal Vlinder Software tools**: The public site will not connect to internal project management or CRM systems.
 - **Search engine optimization beyond basic meta tags**: While basic SEO will be implemented, advanced SEO strategies are not part of this scope.
+
+## Deeper Dive Findings
+
+- DoXchange frontend uses:
+  - Build tool: Vite
+  - Styling: Emotion (@emotion/react and @emotion/css)
+  - Testing: Vitest + React Testing Library
+  - Linting: ESLint with react-hooks and react-refresh plugins (see frontend/eslint.config.js)
+  - Routing: React Router DOM v6
+  - TypeScript: strict mode enabled
+- Terraform modules: Found an existing static_site module in modules/aws/static_site that provisions S3 + CloudFront for static site hosting.
+- Guidance repo: Emphasizes conventional commits, branch protection, and PR reviews. Linting is done via GitHub Actions (ci_lint_markdown.yml) but we note that the DoXchange frontend uses its own ESLint config; we will align with the guidance repo's expectations for commit messages and branch strategy.
+
+These findings have been incorporated into the Proposed changes above.
